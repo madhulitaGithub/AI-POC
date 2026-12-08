@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseMap xmlns="http://www.axway.com/mappingServices/databaseMap" type="DELETE" id="e8a1f5ad-d285-4f6f-80c1-e5b9ba317c45">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <expression><![CDATA[delete from "ARTICLE_MASTER_MEANRT"
+where ("ARTICLE_MASTER_MEANRT"."IDOC" = #PRE_IDOC_MEANRT );
+
+delete from "ARTICLE_MASTER_ZNSLDATA"
+where ("ARTICLE_MASTER_ZNSLDATA"."IDOC" = #PRE_IDOC_ZNSL$ ) ]]></expression>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ARTMAS09_to_End_DBDelete_Common_DELETE.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+</databaseMap>

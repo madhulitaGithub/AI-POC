@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flow xmlns="http://www.axway.com/mappingServices/flow" id="357b445b-5899-4cc6-836e-4ba34b6e6ccb">
+	<signature appVersion="3.1.2" lastUpdatedOn="11/12/2024 15:14:05 +0000"/>
+	<configurationParameters>
+		<configurationParameter name="checkInputFacet" value="true"/>
+		<configurationParameter name="stopOnFirstInputFacetCheckError" value="true"/>
+		<configurationParameter name="checkInputCheckConstraints" value="false"/>
+		<configurationParameter name="stopOnFirstInputCheckConstraintsError" value="true"/>
+		<configurationParameter name="checkOutputFacet" value="false"/>
+		<configurationParameter name="stopOnFirstOutputFacetCheckError" value="true"/>
+		<configurationParameter name="checkOutputCheckConstraints" value="false"/>
+		<configurationParameter name="stopOnFirstOutputCheckConstraintsError" value="true"/>
+		<configurationParameter name="continueMessageProcessingOnError" value="false"/>
+		<configurationParameter name="groupAllResultingInstances" value="false"/>
+		<configurationParameter name="keepExactValue" value="false"/>
+		<configurationParameter name="copyAllAttributes" value="true"/>
+	</configurationParameters>
+	<graphLinks>
+		<graphLink factoryType="FlowMainLink" name="FlowLink1" type="TYPE_INPUT" connectedObjectAlias="in" hash="a43ide67-d77a-4f3d-8be9-6122f37517ee">
+			<source ref="f52d48dd-1cd2-40f0-8c21-208e5b29c115"/>
+			<target ref="cba30d99-9adf-428f-ae89-55557c8203ed"/>
+		</graphLink>
+		<graphLink name="Link1" hash="15c384cc-454f-45ee-bd50-2d0b515eedb9">
+			<source ref="4802c3d6-674f-4e3c-b7c3-3ffb773aed47"/>
+			<target ref="f52d48dd-1cd2-40f0-8c21-208e5b29c115"/>
+		</graphLink>
+		<graphLink factoryType="FlowMainLink" name="FlowLink2" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="cc35833e-54fb-41f9-8ee4-fc0a6be63db3">
+			<source ref="0d66d0a2-4295-4362-9a1d-e9417dcb0a15"/>
+			<target ref="53b3f72a-d3f3-4b7f-b4e3-8fcca281bc70"/>
+		</graphLink>
+		<graphLink name="Link2" hash="f0987b82-5035-4530-8434-12faecfa8d11">
+			<source ref="53b3f72a-d3f3-4b7f-b4e3-8fcca281bc70"/>
+			<target ref="d89c0120-f1a0-4f1e-89bf-e5dee8200186"/>
+		</graphLink>
+	</graphLinks>
+	<graphNodes>
+		<graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_MF_POC884_ECC_MADIC_EDN" nameDisplayed="true" hash="cba30d99-9adf-428f-ae89-55557c8203ed">
+			<bounds x="210" height="100" width="139" y="3"/>
+			<instructions>
+				<instruction factoryType="GraphicalInstructionMap" name="POC884_ECC_MADIC_EDN" nameDisplayed="true" mapName="~/Maps/POC884_ECC_MADIC_EDN.mdm" hash="0d66d0a2-4295-4362-9a1d-e9417dcb0a15">
+					<bounds height="40" width="90" y="20"/>
+				</instruction>
+			</instructions>
+		</graphNode>
+		<graphNode factoryType="GraphicalBusinessDocumentEntity" name="DELVRY07" hash="f52d48dd-1cd2-40f0-8c21-208e5b29c115">
+			<bounds x="105" height="40" width="90" y="30"/>
+			<documentName>~/Business Documents/DELVRY07.bdoc</documentName>
+		</graphNode>
+		<graphNode factoryType="InputEntity" name="Input" hash="4802c3d6-674f-4e3c-b7c3-3ffb773aed47">
+			<bounds height="40" width="90" y="30"/>
+		</graphNode>
+		<graphNode factoryType="GraphicalBusinessDocumentEntity" name="output" hash="53b3f72a-d3f3-4b7f-b4e3-8fcca281bc70">
+			<bounds x="364" height="40" width="90" y="25"/>
+			<documentName>~/Business Documents/output.bdoc</documentName>
+		</graphNode>
+		<graphNode factoryType="OutputEntity" name="out1" hash="d89c0120-f1a0-4f1e-89bf-e5dee8200186">
+			<bounds x="469" height="40" width="90" y="25"/>
+		</graphNode>
+	</graphNodes>
+</flow>

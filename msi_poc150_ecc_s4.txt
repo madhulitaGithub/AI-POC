@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="187ca875-9001-45a5-a700-9663c49ff092">
+   <signature appVersion="3.1.2" lastUpdatedOn="02/11/2026 07:40:29 +0000"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/Target_bdoc.bdoc" alias="out"/>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZCREMAS_ADRMAS.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+   <mapElements>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankAccountID/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( this\BANKN )) then
+this\BANKN]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/$#1/Name/$#1/Name/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/">
+         <dmlExpression><![CDATA[
+               
+               %Occ := 0;
+               if not( isNullOrAbsent( in:\E2LFA1M002\STCEG ) or in:\E2LFA1M002\STCEG = "" )
+               then
+               %Occ := 1;
+               %Occ times
+               
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/$#1/Name/$#1/ThirdLineName/">
+         <dmlExpression><![CDATA[
+               
+               {#if not(isNullOrAbsent( in:\E2LFA1M002\NAME3 )) then#}
+               in:\E2LFA1M002\NAME3
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/SenderBusinessSystemID/">
+         <dmlExpression><![CDATA[
+               
+               "ECC"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Telephone/telephoneUsageListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               false
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Role/$#1/RoleCode/">
+         <dmlExpression><![CDATA[
+               
+               "FLVN00"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Telephone/$#1/MobilePhoneNumberIndicator/">
+         <dmlExpression><![CDATA[
+               
+               %Indicator
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/roleListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               true
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/bankDetailsListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               false
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/CountryCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\LAND1
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/GeneralLedgerAccountReference/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/NumberRangeIntervalBusinessPartnerGroupCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\KTOKK
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/CreationDateTime/">
+         <dmlExpression><![CDATA[
+               
+               getDateAndTime( )
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PlanningGroupCode/">
+         <dmlExpression><![CDATA[
+               
+               "A5"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/commonListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               true
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/CompanyID/">
+         <dmlExpression><![CDATA[
+               
+               returnColumn( CompanyCode, this\BUKRS )
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/LONG_PartyTaxIDSchemeID/">
+         <dmlExpression><![CDATA[
+               
+               "2"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/InternalID/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\LIFNR
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Email/$#1/URI/">
+         <dmlExpression><![CDATA[
+               
+               {#in:\E2LFA1M002\E2LFB1M007[1]\INTAD#}
+               in:\E2ADRMAS001\E2BPADSMTP004[1]\E_MAIL
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Email/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankDirectoryReference/$#1/BankStandardID/">
+         <dmlExpression><![CDATA[this\BANKL]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Email/emailUsageListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               true
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/GeneralLedgerAccountReference/$#1/ID/">
+         <dmlExpression><![CDATA[
+               
+               returnColumn( GLAccount, trimStringLeft( this\AKONT, "0" ) )
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/">
+         <dmlExpression><![CDATA[%Occ := 0;
+if not( isNullOrAbsent( in:\E2LFA1M002\E2LFBKM004[ 1 ]\BANKL ) ) then
+%Occ := 1;
+               
+%Occ times
+#}
+for each in:\E2LFA1M002\E2LFBKM004
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankDirectoryReference/$#1/BankCountryCode/">
+         <dmlExpression><![CDATA[this\BANKS]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/RecipientBusinessSystemID/">
+         <dmlExpression><![CDATA[
+               
+               switch getEnv( "SYNCH_ENV" )
+               {
+               case "DEV":
+               ("S4DCLNT200")
+               case "TEST":
+               ("S4QCLNT100")
+               case "UAT":
+               ("S4RCLNT200")
+               case "PROD":
+               ("S4PCLNT100")
+               }
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PaymentBlockCode/">
+         <dmlExpression><![CDATA[
+               
+               {#if not( isNullOrAbsent( this\ZAHLS )) then#}
+               this\ZAHLS
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/CommunicationPreference/$#1/CorrespondenceLanguageCode/">
+         <dmlExpression><![CDATA[
+               
+               "EN"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PaymentMethodsCode/">
+         <dmlExpression><![CDATA[
+               
+               loop ( count( in:\E2LFA1M002\E2LFB1M007 ) )
+               {
+               if not( isNullOrAbsent( this\ZWELS ) ) then
+               {
+               if index( this\ZWELS, "E", 1 ) > 0 then
+               replaceStringAll( this\ZWELS, "E", "T" )
+               else if index( this\ZWELS, "9", 1 ) > 0 then
+               replaceStringAll( this\ZWELS, "9", "D" )
+               else this\ZWELS
+               }
+               }
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/addressInformationListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               true
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/PostingBlockedIndicator/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\SPERR ) ) then
+               {
+               if in:\E2LFA1M002\SPERR = "X" then
+               %Value := true
+               else
+               %Value := false
+               };
+               
+               %Value
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/ID/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\BVTYP )) then
+               this\BVTYP
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/DoubleInvoiceCheckIndicator/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\REPRF ) ) then
+               {
+               if ( this\REPRF = "X" ) then
+               %BolVal := true
+               else
+               %BolVal := false
+               };
+               %BolVal
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/">
+         <dmlExpression><![CDATA[for each in:\E2LFA1M002\E2LFB1M007 where item\BUKRS = "1000" or item\BUKRS = "1001" or item\BUKRS = "1002"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/MaintenanceProfileCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\KTOKK
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/EmployerResponsiblePartyWebAddress/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\INTAD ) )
+               then
+               this\INTAD
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/RecipientBusinessSystemID/">
+         <dmlExpression><![CDATA[
+               
+               switch getEnv( "SYNCH_ENV" )
+               {
+               case "DEV":
+               ("S4DCLNT200")
+               case "TEST":
+               ("S4QCLNT100")
+               case "UAT":
+               ("S4RCLNT200")
+               case "PROD":
+               ("S4PCLNT100")
+               }
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/StreetPostalCode/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\PSTLZ ) ) then
+               in:\E2LFA1M002\PSTLZ
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/PartyTaxIDSchemeID/">
+         <dmlExpression><![CDATA[
+               
+               "1"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/StreetName/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\STRAS ) ) then
+               in:\E2LFA1M002\STRAS
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Role/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PreviousSupplierInternalID/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\ALTKN ) ) then
+               this\ALTKN
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/Prolog/XmlVersion/">
+         <dmlExpression><![CDATA[
+               
+               "1.0"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Telephone/">
+         <dmlExpression><![CDATA[
+               
+               
+               if isNullOrAbsent( in:\E2LFA1M002\TELF1 ) and isNullOrAbsent( in:\E2LFA1M002\TELF2 ) then
+               %Occrs := 0
+               else if isNullOrAbsent( in:\E2LFA1M002\TELF1 ) or isNullOrAbsent( in:\E2LFA1M002\TELF2 ) then
+               %Occrs := 1
+               else
+               %Occrs := 2;
+               
+               %Occrs times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/PartyTaxID/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\STCEG
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/taxNumberListCompleteTransmissionIndicator/">
+         <dmlExpression><![CDATA[
+               
+               true
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/AdditionalStreetPrefixName/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL2 ) ) then
+in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL2]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/KeyWordsText/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\SORT1 ) ) then
+               in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\SORT1
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/BlockedIndicator/">
+         <dmlExpression><![CDATA[
+               
+               if this\SPERR = "X"
+               then
+               %BolVal:= true
+               else
+               %BolVal:= false;
+               
+               %BolVal
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/CashDiscountTermsCode/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\ZTERM ) ) then
+               this\ZTERM
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/CollectionAuthorisationIndicator/">
+         <dmlExpression><![CDATA[
+               
+               {#
+               
+               in:\E2LFA1M002\E2LFBKM004[1]\XEZER #}
+               
+               {# if in:\E2LFA1M002\E2LFBKM004[1]\XEZER = "X" then
+               true
+               else false #}
+               
+               this\XEZER
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PeriodicAccountStatementsCode/">
+         <dmlExpression><![CDATA[
+               
+               if isNullOrAbsent( this\XAUSZ )
+               then
+               "2"
+               else
+               this\XAUSZ
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/ProcurementRelatedCustomerInternalID/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\KUNNR ) ) then
+               in:\E2LFA1M002\KUNNR
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Telephone/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/UUID/">
+         <dmlExpression><![CDATA[
+               
+               {#%uniqueID := generateUniqueId ( "ALPHA" ) + generateUniqueId ( "ALPHA" );
+               
+               %uniqueID1 :=getSubString ( %uniqueID, 1, 8 );
+               %uniqueID2 :=getSubString ( %uniqueID, 9, 4 );
+               %uniqueID3 :=getSubString ( %uniqueID, 13, 4 );
+               %uniqueID4 :=getSubString ( %uniqueID, 17, 4 );
+               %uniqueID5 :=getSubString ( %uniqueID, 21, 12 );
+               %uniqueIDFinal := %uniqueID1 + "-" + %uniqueID2 + "-" + %uniqueID3 + "-" + %uniqueID4 + "-" + %uniqueID5 ;
+               
+               %uniqueIDFinal#}
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/CreationDateTime/">
+         <dmlExpression><![CDATA[
+               
+               getDateAndTime( )
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/CommunicationPreference/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/LONG_PartyTaxID/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\STCD1
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/$#1/Name/$#1/SecondLineName/">
+         <dmlExpression><![CDATA[
+               
+               {#if not(isNullOrAbsent( in:\E2LFA1M002\NAME2 )) then#}
+               in:\E2LFA1M002\NAME2
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/PaymentGroupingCode/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( this\ZGRUP )) then
+this\ZGRUP]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankAccountStandardID/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\E2LFBKM004[ 1 ]\BANKL )) then
+               in:\E2LFA1M002\E2LFBKM004[ 1 ]\BANKL
+               #};
+               if not( isNullOrAbsent( this\BANKN )) then
+               this\BANKN
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/AdditionalStreetSuffixName/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\LOCATION ) ) then
+in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\LOCATION]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/StreetPrefixName/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL1 ) ) then
+in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL1]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/TaxIdentificationNumberTypeCode/">
+         <dmlExpression><![CDATA[
+               
+               "0"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/Prolog/XmlEncoding/">
+         <dmlExpression><![CDATA[
+               
+               "UTF-8"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Role/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/CategoryCode/">
+         <dmlExpression><![CDATA[
+               
+               "2"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/MessageHeader/$#1/SenderBusinessSystemID/">
+         <dmlExpression><![CDATA[
+               
+               "ECC"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/CommunicationPreference/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/CityName/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( in:\E2LFA1M002\ORT01 ) ) then
+               in:\E2LFA1M002\ORT01
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/InternalID/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\LIFNR
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/CustomerSupplierClearingIndicator/">
+         <dmlExpression><![CDATA[
+               
+               if not( isNullOrAbsent( this\XVERR ) ) then
+               {
+               if ( this\XVERR = "X" ) then
+               %BolVal := true
+               else
+               %BolVal := false
+               };
+               %BolVal
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/LONG_TaxIdentificationNumberTypeCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\LAND1 + "0"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/$#1/Name/$#1/FirstLineName/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\NAME1
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankControlKey/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( this\BKONT )) then
+this\BKONT]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Email/">
+         <dmlExpression><![CDATA[
+               
+               
+               if (isNullOrAbsent (in:\E2ADRMAS001\E2BPADSMTP004[1]\E_MAIL ) = true or in:\E2ADRMAS001\E2BPADSMTP004[1]\E_MAIL ="")
+               
+               then
+               %EmailCount := 0
+               else
+               %EmailCount := 1;
+               
+               %EmailCount times
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/$#1/InvoiceVerificationToleranceGroupCode/">
+         <dmlExpression><![CDATA[
+               
+               {#if (isNullOrAbsent ( this\TOGRR ))
+               
+               then ""
+               else
+               this\TOGRR#}
+               ""
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/RegionCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\REGIO
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/MessageHeader/$#1/ID/">
+         <dmlExpression><![CDATA[
+               
+               %uniqueID := generateUniqueId ( "ALPHA" ) + generateUniqueId ( "ALPHA" );
+               
+               %uniqueID1 :=getSubString ( %uniqueID, 1, 8 );
+               %uniqueID2 :=getSubString ( %uniqueID, 9, 4 );
+               %uniqueID3 :=getSubString ( %uniqueID, 13, 4 );
+               %uniqueID4 :=getSubString ( %uniqueID, 17, 4 );
+               %uniqueID5 :=getSubString ( %uniqueID, 21, 12 );
+               %uniqueIDFinal := %uniqueID1 + %uniqueID2 + %uniqueID3 + %uniqueID4 + %uniqueID5 ;
+               %uniqueIDFinal
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankAccountHolderName/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( this\KOINH )) then
+this\KOINH]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/Telephone/$#1/Number/$#1/SubscriberID/">
+         <dmlExpression><![CDATA[
+               
+               %counter := %counter + 1;
+               if( %Occrs = 1 and isNullOrAbsent( in:\E2LFA1M002\TELF1 ) ) then
+               {
+               %SubID :=  in:\E2LFA1M002\TELF2;
+               %Indicator := true
+               }
+               else if( %Occrs = 1 and isNullOrAbsent( in:\E2LFA1M002\TELF2 ) ) then
+               {
+               %SubID := in:\E2LFA1M002\TELF1;
+               %Indicator := false
+               }
+               else if( %Occrs = 2 ) then
+               {
+               if %counter = 1 then
+               {
+               %SubID :=  in:\E2LFA1M002\TELF1;
+               %Indicator := false
+               }
+               else if %counter = 2 then
+               {
+               %SubID :=  in:\E2LFA1M002\TELF2;
+               %Indicator := true
+               }
+               };
+               %SubID
+               
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Common/$#1/Organisation/$#1/Name/$#1/FourthLineName/">
+         <dmlExpression><![CDATA[
+               
+               {#if not(isNullOrAbsent( in:\E2LFA1M002\NAME4 )) then#}
+               in:\E2LFA1M002\NAME4
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/BankDetails/$#1/BankDirectoryReference/">
+         <dmlExpression><![CDATA[
+               
+               1 times
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/Supplier/$#1/AccountingInformation/actionCode/">
+         <dmlExpression><![CDATA[
+               
+               "04"
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/TaxNumber/$#1/CountryCode/">
+         <dmlExpression><![CDATA[
+               
+               in:\E2LFA1M002\LAND1
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/MessageHeader/$#1/ID/">
+         <dmlExpression><![CDATA[
+               
+               %uniqueID := generateUniqueId ( "ALPHA" ) + generateUniqueId ( "ALPHA" );
+               %uniqueID1 :=getSubString ( %uniqueID, 1, 8 );
+               %uniqueID2 :=getSubString ( %uniqueID, 9, 4 );
+               %uniqueID3 :=getSubString ( %uniqueID, 13, 4 );
+               %uniqueID4 :=getSubString ( %uniqueID, 17, 4 );
+               %uniqueID5 :=getSubString ( %uniqueID, 21, 12 );
+               %uniqueIDFinal := %uniqueID1 + %uniqueID2 + %uniqueID3 + %uniqueID4 + %uniqueID5 ;
+               %uniqueIDFinal
+               
+               
+         ]]></dmlExpression>
+      </mapElement>
+      <mapElement elementPath="/n0:BusinessPartnerSUITEBulkReplicateRequest/$#1/BusinessPartnerSUITEReplicateRequestMessage/$#1/BusinessPartner/$#1/AddressInformation/$#1/Address/$#1/PostalAddress/$#1/StreetSuffixName/">
+         <dmlExpression><![CDATA[if not( isNullOrAbsent( in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL3 ) ) then
+in:\E2ADRMAS001\E2BPAD1VL000[ 1 ]\STR_SUPPL3]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

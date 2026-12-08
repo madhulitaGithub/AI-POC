@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="77281c26-ad74-4f68-9d2d-63a6b212d57d">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_to_DBInsert_ZNSLDATA_INSERT.bdoc" alias="out1"/>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_New.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+   <mapElements>
+      <mapElement elementHash="1411464442" elementPath="/root/IDOC/">
+         <dmlExpression><![CDATA[%PresentIDOC]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="559912741" elementPath="/root/SLSUOMEAN/">
+         <dmlExpression><![CDATA[in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\SLSUOMEAN]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1672160697" elementPath="/root/ORDUOMEAN/">
+         <dmlExpression><![CDATA[in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\ORDUOMEAN]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1601085758" elementPath="/root/DELVUOM/">
+         <dmlExpression><![CDATA[in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\DELVUOM]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1046196275" elementPath="/root/IDENTIFIER/">
+         <dmlExpression><![CDATA["N"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1752766416" elementPath="/root/NSL/">
+         <dmlExpression><![CDATA[if isNullOrAbsent( in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\NSL ) then " "
+else in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\NSL]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1247857625" elementPath="/root/MAIN_NSL/">
+         <dmlExpression><![CDATA[if isNullOrAbsent( in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\MAIN_NSL ) then " "
+else in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\MAIN_NSL]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="167497882" elementPath="/root/ARTICLE_SAP_SCM_PILOT/">
+         <dmlExpression><![CDATA[if (( %DepotCount > 1 ) or ( %DepotCount = 1 and not(%Depot = "W102"))) then
+"Y"
+else if ( %DepotCount = 1 and %Depot = "W102") then
+"N"
+else
+"N"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="2019616021" elementPath="/root/">
+         <dmlExpression><![CDATA[%noDcFlag := true;
+1 times]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1379585445" elementPath="/root/ARTICLE_NUMBER/">
+         <dmlExpression><![CDATA[in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\MATERIAL]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1798605414" elementPath="/root/DELVUOMEAN/">
+         <dmlExpression><![CDATA[in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\DELVUOMEAN]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1506511659" elementPath="/root/SUPPLY_SOURCE/">
+         <dmlExpression><![CDATA[if isNullOrAbsent( in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\ZWHSIND ) then " "
+else in:\ZE1BPE1ZMDE_NSLRT000[ %CountofNSLRT ]\ZWHSIND]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1098156666" elementPath="/root/CW_WT_FLAG/">
+         <dmlExpression><![CDATA[%y := 0;
+%LocalVariable := "N";
+if ( trimString(in:\E2BPE1MARART004[ 1 ]\BASE_UOM) ="KG" ) then
+{
+	%LocalVariable :="Y"
+}
+else if( trimString(in:\E2BPE1MARART004[ 1 ]\BASE_UOM) ="EA" ) then
+{
+loop( count( in:\E2BPE1MARMRT005 ) )
+{
+	%y := %y+1;
+	if (trimString(in:\E2BPE1MARMRT005[ %y ]\UNIT)="KG") then
+	{
+		%LocalVariable := "Y";
+		break
+	}
+}
+};
+%LocalVariable
+-1]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flow xmlns="http://www.axway.com/mappingServices/flow" id="90dacb4c-a9c6-40e7-9f99-3f3d0ece4274">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 12:59:38 +0100"/>
+   <configurationParameters>
+      <configurationParameter name="checkInputFacet" value="false"/>
+      <configurationParameter name="stopOnFirstInputFacetCheckError" value="false"/>
+      <configurationParameter name="checkInputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstInputCheckConstraintsError" value="false"/>
+      <configurationParameter name="checkOutputFacet" value="false"/>
+      <configurationParameter name="stopOnFirstOutputFacetCheckError" value="true"/>
+      <configurationParameter name="checkOutputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstOutputCheckConstraintsError" value="true"/>
+      <configurationParameter name="continueMessageProcessingOnError" value="false"/>
+      <configurationParameter name="groupAllResultingInstances" value="false"/>
+      <configurationParameter name="keepExactValue" value="false"/>
+      <configurationParameter name="copyAllAttributes" value="true"/>
+   </configurationParameters>
+   <graphLinks>
+      <graphLink name="Link1" hash="af0b85ec-0542-4e40-9e36-693b0e756d75">
+         <source ref="1fa1e97f-f089-45f4-beeb-5e6e849a072e"/>
+         <target ref="a0141937-1f5d-449d-8227-dcd244e718c3"/>
+      </graphLink>
+      <graphLink factoryType="FlowMainLink" name="FlowLink1" type="TYPE_INPUT" connectedObjectAlias="in" hash="ea536d71-e55f-4be9-b411-02078e887225">
+         <source ref="ed4ab97e-5786-47ac-90f6-6fe92c61f35a"/>
+         <target ref="d507d269-281d-493d-a1e5-e213c1099539"/>
+      </graphLink>
+      <graphLink factoryType="FlowMainLink" name="FlowLink2" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="a12d55ae-4f02-4110-860b-3496b3fe2962">
+         <source ref="3d550c43-8f40-4bae-b403-96ac2491f3d7"/>
+         <target ref="446a0693-6244-4472-9df0-4e22fa455da1"/>
+      </graphLink>
+      <graphLink name="Link2" hash="490747b7-18ef-4062-b131-52f1a2de47df">
+         <source ref="9bcf818d-6148-44fe-a267-4ed066143940"/>
+         <target ref="ed4ab97e-5786-47ac-90f6-6fe92c61f35a"/>
+      </graphLink>
+      <graphLink name="Link3" hash="0e6dfe3f-5c5e-4277-821a-d6eee39f0317">
+         <source ref="446a0693-6244-4472-9df0-4e22fa455da1"/>
+         <target ref="597f383f-e670-4661-a277-b1d4176e52f6"/>
+      </graphLink>
+   </graphLinks>
+   <graphNodes>
+      <graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_MF_DMS_ART1" nameDisplayed="true" hash="d507d269-281d-493d-a1e5-e213c1099539">
+         <bounds x="210" height="50" width="50" y="3"/>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionSet" name="Set1" nameDisplayed="true" hash="1fa1e97f-f089-45f4-beeb-5e6e849a072e">
+               <dmlExpression><![CDATA[%MARCTRIndex := 0;
+%MBEWRTIndex_Counter := 0;
+%val_Area := "";
+%check := false;
+loop( count( in:\E2BPE1MBEWRT003 ) )
+{
+   %MBEWRTIndex_Counter := %MBEWRTIndex_Counter + 1;
+   if ( in:\E2BPE1MBEWRT003[ %MBEWRTIndex_Counter ]\VAL_CAT = "Z" ) then
+   {
+      %val_Area := in:\E2BPE1MBEWRT003[ %MBEWRTIndex_Counter ]\VAL_AREA;
+      loop( count( in:\E2BPE1MARCRT003 ) )
+      {
+         %MARCTRIndex := %MARCTRIndex + 1;
+         if ( %val_Area = in:\E2BPE1MARCRT003[ %MARCTRIndex ]\PLANT ) then
+         {
+            if ( in:\E2BPE1MARCRT003[ %MARCTRIndex ]\MRP_TYPE = "11" or in:\E2BPE1MARCRT003[ %MARCTRIndex ]\MRP_TYPE = "12" or in:\E2BPE1MARCRT003[ %MARCTRIndex ]\MRP_TYPE = "ND" or in:\E2BPE1MARCRT003[ %MARCTRIndex ]\MRP_TYPE = "01" ) then
+            {
+               %check := true;
+               break
+            }
+         }
+      }
+   }
+}]]></dmlExpression>
+               <bounds x="50" height="50" width="50" y="100"/>
+            </instruction>
+            <instruction factoryType="GraphicalInstructionIf" name="If1" nameDisplayed="true" hash="a0141937-1f5d-449d-8227-dcd244e718c3">
+               <dmlExpression><![CDATA[(in:\E2BPE1MARART004[1]\E2BPE1MARART1005\CREATION_STATUS = "Z1" and
+%check = true and
+(in:\E2BPE1MARART004[1]\PUR_STATUS = "Z3" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z4" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z5" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z6" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z7"))]]></dmlExpression>
+               <bounds x="50" height="50" width="50" y="200"/>
+               <instructions>
+                  <instruction factoryType="GraphicalInstructionBlockTrue" name="Then" hash="dead3397-bbfe-46cb-bcce-7c6043774d78">
+                     <bounds x="50" height="50" width="50" y="200"/>
+                     <instructions>
+                        <instruction factoryType="GraphicalInstructionMap" name="I055_DMS_ART" nameDisplayed="true" mapName="~/Maps/I055_DMS_ART.mdm" hash="3d550c43-8f40-4bae-b403-96ac2491f3d7">
+                           <bounds x="50" height="50" width="50" y="200"/>
+                        </instruction>
+                     </instructions>
+                  </instruction>
+               </instructions>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ZARTMAS09_New" hash="ed4ab97e-5786-47ac-90f6-6fe92c61f35a">
+         <bounds x="105" height="50" width="50" y="120"/>
+         <documentName>~/Business Documents/ZARTMAS09_New.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="DMS_ART" hash="446a0693-6244-4472-9df0-4e22fa455da1">
+         <bounds x="435" height="50" width="50" y="129"/>
+         <documentName>~/Business Documents/DMS_ART.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="InputEntity" name="Input" hash="9bcf818d-6148-44fe-a267-4ed066143940">
+         <bounds height="50" width="50" y="120"/>
+      </graphNode>
+      <graphNode factoryType="OutputEntity" name="EXIT_DMS_ART" hash="597f383f-e670-4661-a277-b1d4176e52f6">
+         <bounds x="544" height="50" width="50" y="129"/>
+      </graphNode>
+   </graphNodes>
+</flow>

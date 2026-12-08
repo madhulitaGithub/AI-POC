@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseMap xmlns="http://www.axway.com/mappingServices/databaseMap" type="INSERT" id="95e94727-c9d3-48e3-8a51-1529c8203d01">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <expression><![CDATA[insert into "ARTICLE_MASTER_ZNSLDATA" values (
+#IDENTIFIER#,
+#ARTICLE_NUMBER#,
+#IDOC#,
+#DELVDUOM#,
+#DELVNUOMEAN#,
+#ORDUOMEAN#,
+#NLSUOMEAN#,
+#NSL#,
+#MAIN_NSL#,
+#SUPPLY_SOURCE#,
+#ARTICLE_SAP_SCM_PILOT#,
+#CW_WI_FLAG#)]]></expression>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_to_DBInsert_ZNSLDATA_INSERT.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+</databaseMap>

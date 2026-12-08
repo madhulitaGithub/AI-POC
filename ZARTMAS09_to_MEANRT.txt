@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="2dc882fa-6ea2-476c-896b-f161842bebea">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_to_DBInsert_MEANRT_INSERT.bdoc" alias="out"/>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_New.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+   <mapElements>
+      <mapElement elementHash="-1479367817" elementPath="/root/ARTICLE_NUMBER/">
+         <dmlExpression><![CDATA[in:\MATERIAL]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-317815858" elementPath="/root/IDENTIFIER/">
+         <dmlExpression><![CDATA["S"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-24646162" elementPath="/root/ARTICLE_UNIT/">
+         <dmlExpression><![CDATA[%UNIT]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-2018456544" elementPath="/root/EAN/">
+         <dmlExpression><![CDATA[%EAN_UPC]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-2047101479" elementPath="/root/ARTICLE_TYPE/">
+         <dmlExpression><![CDATA[in:\E2BPE1MATHEAD003\MATL_TYPE]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-276452995" elementPath="/root/">
+         <dmlExpression><![CDATA[for each in:\E2BPE1MEANRT004]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1129171466" elementPath="/root/ARTICLE_CATEGORY/">
+         <dmlExpression><![CDATA[in:\E2BPE1MATHEAD003\MATL_CAT]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1919030435" elementPath="/root/IDOC/">
+         <dmlExpression><![CDATA[%PresentIDOC]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-2043160219" elementPath="/root/ARTICLE_QUANTITY/">
+         <dmlExpression><![CDATA[%y := 0;
+loop( count( in:\E2BPE1MARMRT005 ) )
+{
+   %y := %y + 1;
+   if %UNIT = in:\E2BPE1MARMRT005[%y]\ALT_UNIT then
+   {
+      %L := in:\E2BPE1MARMRT005[%y]\NUMERATOR;
+      break
+   }
+};
+%L]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

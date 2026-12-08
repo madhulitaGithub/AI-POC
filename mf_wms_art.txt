@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flow xmlns="http://www.axway.com/mappingServices/flow" id="dc7f1198-c191-4bb8-be61-3c7b6b6274b8">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:06:11 +0100"/>
+   <channelLinks>
+      <channelLink name="Link1" hash="75b99b88-21c7-490b-a912-0656667053ce" virtual="true">
+         <source ref="f0ca5b4d-38d3-488e-b12c-6cca2e88a203"/>
+         <target ref="5e674931-bc64-4a32-9d48-b8dd08ec64a9"/>
+      </channelLink>
+   </channelLinks>
+   <functions>
+      <function>~/Extended Objects/SelectDeliveryExchange.fct</function>
+      <function>~/Extended Objects/CountExistingDepotCode.fct</function>
+      <function>~/Extended Objects/SelectReceiverRountingID.fct</function>
+      <function>~/Extended Objects/DepotCodeExistCheck.fct</function>
+   </functions>
+   <channels>
+      <channel name="SOMUSER" hash="5e674931-bc64-4a32-9d48-b8dd08ec64a9">
+         <label/>
+         <ChannelType>
+            <![CDATA[DATABASE]]>
+         </ChannelType>
+         <bounds x="180" height="50" width="50" y="100"/>
+      </channel>
+   </channels>
+   <configurationParameters>
+      <configurationParameter name="checkInputFacet" value="true"/>
+      <configurationParameter name="stopOnFirstInputFacetCheckError" value="true"/>
+      <configurationParameter name="checkInputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstInputCheckConstraintsError" value="true"/>
+      <configurationParameter name="checkOutputFacet" value="false"/>
+      <configurationParameter name="stopOnFirstOutputFacetCheckError" value="true"/>
+      <configurationParameter name="checkOutputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstOutputCheckConstraintsError" value="true"/>
+      <configurationParameter name="continueMessageProcessingOnError" value="false"/>
+      <configurationParameter name="groupAllResultingInstances" value="false"/>
+      <configurationParameter name="keepExactValue" value="false"/>
+      <configurationParameter name="copyAllAttributes" value="true"/>
+   </configurationParameters>
+   <graphLinks>
+      <graphLink name="Link1" hash="d1ccefe1-585b-4a2c-8511-022e8f9e9cd7">
+         <source ref="e179113d-ac18-4315-8a18-06c7ceb183f3"/>
+         <target ref="b90f746c-db2c-4231-a0aa-532e39c63a46"/>
+      </graphLink>
+      <graphLink name="Link2" hash="75010c99-bafd-4e89-9ebc-22f83ce95c99">
+         <source ref="1198af75-8a8e-4470-9eb8-b83f8bfea807"/>
+         <target ref="f3d7a65a-3859-4c33-b528-57d4c7a16b1d"/>
+      </graphLink>
+      <graphLink name="Link3" hash="5ce862e8-80e0-4199-b403-16ce245ad012">
+         <source ref="f3d7a65a-3859-4c33-b528-57d4c7a16b1d"/>
+         <target ref="772d123b-7a03-4327-9fb4-ec3b6a215f24"/>
+      </graphLink>
+      <graphLink name="Link4" hash="147a27a0-e18f-435d-8506-ce98a9f714fb">
+         <source ref="9a2fdfee-d0d6-4329-b363-312b0f34e0b6"/>
+         <target ref="9396ac36-1b3f-4488-8cfe-456b6ec70f28"/>
+      </graphLink>
+      <graphLink factoryType="FlowMainLink" name="FlowLink1" type="TYPE_OUTPUT" connectedObjectAlias="out1" hash="fbcf8d9d-f672-4198-b19e-dfae513caa06">
+         <source ref="8d998072-96e9-4159-a813-875342ebf62e"/>
+         <target ref="10d54a1c-3f8d-44f0-a25f-3b07201827a3"/>
+      </graphLink>
+      <graphLink name="Link5" hash="a5a838bd-e765-4b5b-84b6-d1a2628c66f4">
+         <source ref="10d54a1c-3f8d-44f0-a25f-3b07201827a3"/>
+         <target ref="98b188a1-60ff-47cd-88b8-a6372ae26434"/>
+      </graphLink>
+      <graphLink name="Link6" hash="f4a1ff3a-2caa-49bf-9e24-92e7d59df6f3">
+         <source ref="531ccd3e-5f91-4452-b758-a622535932a8"/>
+         <target ref="a8435838-4874-4e60-8d42-57ff1b3b4980"/>
+      </graphLink>
+      <graphLink factoryType="FlowMainLink" name="FlowLink2" type="TYPE_INPUT" connectedObjectAlias="in" hash="5856c7e6-2d85-4d8f-b415-a48acf8608c3">
+         <source ref="a8435838-4874-4e60-8d42-57ff1b3b4980"/>
+         <target ref="f0ca5b4d-38d3-488e-b12c-6cca2e88a203"/>
+      </graphLink>
+   </graphLinks>
+   <graphNodes>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="XML" hash="10d54a1c-3f8d-44f0-a25f-3b07201827a3">
+         <bounds x="584" height="50" width="50" y="439"/>
+         <documentName>~/Business Documents/XML.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="OutputEntity" name="EXIT_WMS_ART" hash="98b188a1-60ff-47cd-88b8-a6372ae26434">
+         <bounds x="699" height="50" width="50" y="439"/>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ZARTMAS09" hash="a8435838-4874-4e60-8d42-57ff1b3b4980">
+         <bounds x="105" height="50" width="50" y="370"/>
+         <documentName>~/Business Documents/ZARTMAS09.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="InputEntity" name="Input" hash="531ccd3e-5f91-4452-b758-a622535932a8">
+         <bounds height="50" width="50" y="370"/>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_MF_WMS_ART1" nameDisplayed="true" hash="f0ca5b4d-38d3-488e-b12c-6cca2e88a203">
+         <bounds x="210" height="50" width="50" y="3"/>
+         <channelLinks>
+            <channelLink ref="75b99b88-21c7-490b-a912-0656667053ce"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionSet" name="Set1" nameDisplayed="true" hash="e179113d-ac18-4315-8a18-06c7ceb183f3">
+               <dmlExpression><![CDATA[%LiveDCCount := CountExistingDepotCode( );
+{#addTrace( "INFO", %LiveDCCount & %LiveDCCount ); #}
+%DbIndex := %LiveDCCount;
+
+%MARCTRTSwicthIndex := 0;
+%MRPTypeSwitch := "false";
+loop( count( in:\E2BPE1MARCRT003 ) )
+{
+	%MARCTRTSwicthIndex := %MARCTRTSwicthIndex +1;
+	if (getSubString(in:\E2BPE1MARCRT003[%MARCTRTSwicthIndex]\PLANT, 1,1) = "W") and
+	(in:\E2BPE1MARCRT003[%MARCTRTSwicthIndex]\MRP_TYPE = "01" or 
+	in:\E2BPE1MARCRT003[%MARCTRTSwicthIndex]\MRP_TYPE = "11" or
+	in:\E2BPE1MARCRT003[%MARCTRTSwicthIndex]\MRP_TYPE = "12" or
+	in:\E2BPE1MARCRT003[%MARCTRTSwicthIndex]\MRP_TYPE = "ND") then
+	{
+		%MRPTypeSwitch := "true";
+		break
+	}
+}]]></dmlExpression>
+               <bounds x="50" height="50" width="50" y="100"/>
+            </instruction>
+            <instruction factoryType="GraphicalInstructionLoop" name="Loop1" nameDisplayed="true" hash="b90f746c-db2c-4231-a0aa-532e39c63a46">
+               <dmlExpression><![CDATA[%LiveDCCount]]></dmlExpression>
+               <bounds x="50" height="50" width="50" y="200"/>
+               <instructions>
+                  <instruction factoryType="GraphicalInstructionSet" name="Set1" nameDisplayed="true" hash="1198af75-8a8e-4470-9eb8-b83f8bfea807">
+                     <dmlExpression><![CDATA[%DepotCodeString := GetMultipleSQLReturn( "SELECT DISTINCT(CUSTOMER_ID) from CUSTOMER_MASTER_DATA WHERE IDENTIFIER = 'S' and PILOT_FLAG = 'Y' AND CUSTOMER_ID LIKE 'W%' ORDER BY CUSTOMER_ID DESC", "CUSTOMER_ID");
+%DepotCode := PopulateBarcode( %DepotCodeString, %DbIndex -1);
+{#addTrace( "INFO", "%DepotCodeString :" & %DepotCodeString ); #}
+
+%DbIndex := %DbIndex - 1;
+
+%MARCTRTIndex := 0;
+%MRPType := "";
+loop( count( in:\E2BPE1MARCRT003 ) )
+{
+	%MARCTRTIndex := %MARCTRTIndex +1;
+	if (in:\E2BPE1MARCRT003[%MARCTRTIndex]\PLANT = %DepotCode) then
+	{
+		%MRPType := in:\E2BPE1MARCRT003[%MARCTRTIndex]\MRP_TYPE ;
+		break
+	}
+}
+
+%MARCTRTIndex1 := 0;
+%ListingCheck := false;
+loop( count( in:\E2BPE1MARCRT003 ) )
+{
+	%MARCTRTIndex1 := %MARCTRTIndex1 +1;
+	if (in:\E2BPE1MARCRT003[%MARCTRTIndex1]\PLANT = %DepotCode) then
+	{
+		%ListingCheck := true;
+		break
+	}
+}]]></dmlExpression>
+                     <bounds x="50" height="50" width="50" y="200"/>
+                  </instruction>
+                  <instruction factoryType="GraphicalInstructionSet" name="Set2" nameDisplayed="true" hash="f3d7a65a-3859-4c33-b528-57d4c7a16b1d">
+                     <dmlExpression><![CDATA[%i := 0;
+%itemCount := 0;
+%ItemNameString := "";
+%ItemCounter := 0;
+%ArticleNumber := getSubString(in:\E2BPE1MATHEAD003\MATERIAL,(length(in:\E2BPE1MATHEAD003\MATERIAL)- 7 ),8);
+%last3Char := "";
+%lastPOIndex := 0;
+%DeliveryExchange := "";
+%DeliveryExchange := SelectDeliveryExchange( %DepotCode);
+{#addTrace( "INFO", "%DeliveryExchange :" & %DeliveryExchange ); #}
+
+%lastPOIndex := count(in:\E2BPE1MARMRT005);
+loop(count(in:\E2BPE1MARMRT005))
+{
+	%lastPOIndex := %lastPOIndex - 1;
+	if countString(in:\E2BPE1MARMRT005[%lastPOIndex]\UNIT, "PO")>0 then break
+}
+
+loop(count(in:\E2BPE1MARMRT005))
+{
+	%i := %i + 1;
+	if getSubString(in:\E2BPE1MARMRT005[%i]\UNIT, 1, 2) = "PO" then
+	{
+		%j := 0;
+		loop(count(in:\E2BPE1MARMRT005))
+		{
+			%j := %j + 1;
+			if countString(in:\E2BPE1MARMRT005[%j]\UNIT, "S0") >0 and in:\E2BPE1MARMRT005[%j]\NUMERATOR = 1 and %j = %lastPOIndex
+			then {
+				%itemCount := %itemCount + 1;
+				if %ItemNameString = "" then
+				%ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%j]\UNIT
+				else %ItemNameString := %ItemNameString + ";" + %ArticleNumber + in:\E2BPE1MARMRT005[%j]\UNIT
+			}
+			else if (in:\E2BPE1MARMRT005[%j]\SUB_UOM = in:\E2BPE1MARMRT005[%i]\UNIT and countString(in:\E2BPE1MARMRT005[%j]\UNIT, "L0")>0) then
+			{
+				if (isNullOrAbsent(in:\E2BPE1MARMRT005[%j]\SUB_UOM) or in:\E2BPE1MARMRT005[%j]\SUB_UOM = "") then
+				{
+					{# no L0 sub uom is present hence item is each #}
+					if (%ItemNameString = "") then
+					{
+						%itemCount := %itemCount + 1;
+						%ItemNameString := %ItemNameString + %ArticleNumber + "EAC"
+					}
+					else if (countString(%ItemNameString,"EAC")= 0) then
+					{
+						%itemCount := %itemCount + 1;
+						%ItemNameString := %ItemNameString + ";" + %ArticleNumber + "EAC"
+					}
+				}
+				else
+				{
+					%y := 0;
+					loop(count(in:\E2BPE1MARMRT005))
+					{
+						%y := %y + 1;
+						{# check if there is any C0 present or not #}
+						if (in:\E2BPE1MARMRT005[%y]\SUB_UOM = in:\E2BPE1MARMRT005[%j]\UNIT) and countString(in:\E2BPE1MARMRT005[%y]\UNIT, "C0") > 0 then
+						{
+							%C0_occur := %C0_occur + in:\E2BPE1MARMRT005[%y]\UNIT;
+							%C0_count := %C0_count + 1;
+							if getSubString(in:\E2BPE1MARMRT005[%y]\SUB_UOM, 1, 2) = "S0" then
+							{
+								%z := 0;
+								loop(count(in:\E2BPE1MARMRT005))
+								{
+									%z := %z + 1;
+									if (in:\E2BPE1MARMRT005[%z]\UNIT = in:\E2BPE1MARMRT005[%y]\SUB_UOM) then {
+										if (in:\E2BPE1MARMRT005[%z]\NUMERATOR > 1 ) then {
+											%itemCount := %itemCount + 1;
+											if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%z]\UNIT
+											else %ItemNameString := %ItemNameString + ";" + %ArticleNumber + in:\E2BPE1MARMRT005[%z]\UNIT
+										}
+									}
+								}
+							}
+							else
+							{
+								%itemCount := %itemCount + 1;
+								if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+								else %ItemNameString := %ItemNameString + ";" + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+							}
+						}
+						else if (isNullOrAbsent(in:\E2BPE1MARMRT005[%y]\SUB_UOM) or in:\E2BPE1MARMRT005[%y]\SUB_UOM = "") then
+						{
+							%itemCount := %itemCount + 1;
+							if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+							else %ItemNameString := %ItemNameString + ";" + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+						}
+					}
+				}
+			}
+		}
+	}
+}]]></dmlExpression>
+                     <bounds x="50" height="50" width="50" y="300"/>
+                  </instruction>
+                  <instruction factoryType="GraphicalInstructionIf" name="If1" nameDisplayed="true" hash="772d123b-7a03-4327-9fb4-ec3b6a215f24">
+                     <dmlExpression><![CDATA[NOT isNullOrAbsent(%DeliveryExchange)]]></dmlExpression>
+                     <bounds x="50" height="50" width="50" y="400"/>
+                     <instructions>
+                        <instruction factoryType="GraphicalInstructionBlockTrue" name="Then" hash="d1799b6d-6c5e-48d7-893d-39e5eb2e5aa8">
+                           <bounds x="50" height="50" width="50" y="400"/>
+                           <instructions>
+                              <instruction factoryType="GraphicalInstructionIf" name="If1" nameDisplayed="true" hash="1231c242-0f69-4160-a855-eb885859984a">
+                                 <dmlExpression><![CDATA[(in:\E2BPE1MARART004[1]\E2BPE1MARART1005\CREATION_STATUS = "Z1") and (%MRPTypeSwitch = "true") and 
+(in:\E2BPE1MARART004[1]\PUR_STATUS = "Z2" or 
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z3" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z4" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z5" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z6" or
+in:\E2BPE1MARART004[1]\PUR_STATUS = "Z7")]]></dmlExpression>
+                                 <bounds x="50" height="50" width="50" y="200"/>
+                                 <instructions>
+                                    <instruction factoryType="GraphicalInstructionBlockTrue" name="Then" hash="1eb4acab-12fe-4dc0-82e2-7576115b1603">
+                                       <bounds x="50" height="50" width="50" y="200"/>
+                                       <instructions>
+                                          <instruction factoryType="GraphicalInstructionSet" name="Set1" nameDisplayed="true" hash="9a2fdfee-d0d6-4329-b363-312b0f34e0b6">
+                                             <dmlExpression><![CDATA[%nCounter := 0;
+%nSwicth := "NonDirect";
+if (count( in:\ZE1BPE1ZMDE_NSLRT000 ) >0) then
+{
+	%nSwicth := "Direct";
+	loop( count( in:\ZE1BPE1ZMDE_NSLRT000 ))
+	{
+		%nCounter := %nCounter +1;
+		if not (in:\ZE1BPE1ZMDE_NSLRT000[%nCounter]\ZWHSIND = "D") then
+		{
+			%nSwicth := "NonDirect" ;
+			break
+		}
+	}
+};
+{#addTrace( "INFO","Soumik :" & %nSwicth & " " & %itemCount );#}
+if ( %nSwicth = "NonDirect" and %itemCount = 0) then
+addTrace( "ERROR", "I055_MAN:There are no valid item for this live article :" & %ArticleNumber )]]></dmlExpression>
+                                             <bounds x="50" height="50" width="50" y="200"/>
+                                          </instruction>
+                                          <instruction factoryType="GraphicalInstructionIf" name="If1" nameDisplayed="true" hash="9396ac36-1b3f-4488-8cfe-456b6ec70f28">
+                                             <dmlExpression><![CDATA[not( %itemCount = 0 )]]></dmlExpression>
+                                             <bounds x="50" height="50" width="50" y="300"/>
+                                             <instructions>
+                                                <instruction factoryType="GraphicalInstructionBlockTrue" name="Then" hash="0ad3c980-b8d1-455c-999d-8529d0acdf0c">
+                                                   <bounds x="50" height="50" width="50" y="300"/>
+                                                   <instructions>
+                                                      <instruction factoryType="GraphicalInstructionMap" name="MAP_ZARTMAS09_MANHATTAN" nameDisplayed="true" mapName="~/Maps/MAP_ZARTMAS09_MANHATTAN.mdm" hash="8d998072-96e9-4159-a813-875342ebf62e">
+                                                         <bounds x="50" height="50" width="50" y="200"/>
+                                                      </instruction>
+                                                   </instructions>
+                                                </instruction>
+                                             </instructions>
+                                          </instruction>
+                                       </instructions>
+                                    </instruction>
+                                 </instructions>
+                              </instruction>
+                           </instructions>
+                        </instruction>
+                     </instructions>
+                  </instruction>
+               </instructions>
+            </instruction>
+         </instructions>
+         <functionsWithChannels>
+            <functionWithChannel>~/Extended Objects/SelectDeliveryExchange.fct</functionWithChannel>
+            <functionWithChannel>~/Extended Objects/CountExistingDepotCode.fct</functionWithChannel>
+            <functionWithChannel>~/Extended Objects/SelectReceiverRountingID.fct</functionWithChannel>
+            <functionWithChannel>~/Extended Objects/DepotCodeExistCheck.fct</functionWithChannel>
+         </functionsWithChannels>
+      </graphNode>
+   </graphNodes>
+</flow>

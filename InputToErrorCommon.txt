@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="a3fbb7ef-1a19-43f0-b2b4-4d3ded9b3c84">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/ARTMAS09_to_Error_DBDelete_Common_DELETE.bdoc" alias="out"/>
+   <mapElements>
+      <mapElement elementHash="1372434801" elementPath="/root/">
+         <dmlExpression><![CDATA[1 times]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-651653660" elementPath="/root/IDOC/">
+         <dmlExpression><![CDATA[%PresentIDOC]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

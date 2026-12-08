@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="0f12909d-bd9b-42f2-9cee-062790e430c8">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/ARTMAS09_to_End_DBDelete_Common_DELETE.bdoc" alias="out"/>
+   <mapElements>
+      <mapElement elementHash="592149474" elementPath="/root/PRE_IDOC_ZNSL/">
+         <dmlExpression><![CDATA[#addTrace( "INFO", "Inside end trigger - " + %PreviousIDOC_ZNSLDATA );#
+%PreviousIDOC_ZNSLDATA]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="467085507" elementPath="/root/PRE_IDOC_MEAN/">
+         <dmlExpression><![CDATA[%PreviousIDOC_MEANRT]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="468547039" elementPath="/root/">
+         <dmlExpression><![CDATA[1 times]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="658071587" elementPath="/root/IDOC/">
+         <dmlExpression><![CDATA[%PresentIDOC]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

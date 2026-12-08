@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="42a2462b-8326-4d64-9e00-3396e5ee75d6">
+	<signature appVersion="3.1.2" lastUpdatedOn="28/01/2025 15:40:24 +0000"/>
+	<outputBusinessDocument businessDocument="~/Business Documents/output.bdoc" alias="out"/>
+	<inputBusinessDocuments>
+		<inputBusinessDocument businessDocument="~/Business Documents/DELVRY07.bdoc" alias="in"/>
+	</inputBusinessDocuments>
+	<mapElements>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/comod_gp/">
+			<dmlExpression><![CDATA[
+				""
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/free_stock/">
+			<dmlExpression><![CDATA[
+				0
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/description/">
+			<dmlExpression><![CDATA[
+				%target :="0";
+%target := (this\ARKTX);
+%target
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/quantity/">
+			<dmlExpression><![CDATA[
+				%local_variable1 :=0;
+if ((getStringLeft ( this\VRKME, 2 )) = "C0"  and  (this\MEINS) = "KGM") then
+{
+  %local_variable1:=1
+}
+else
+{
+  %local_variable1 :=convertToI(convertToR(this\LFIMG))
+};
+%local_variable1
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/plucode/">
+			<dmlExpression><![CDATA[
+				""
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/delivery_qty/">
+			<dmlExpression><![CDATA[
+
+0
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/pack_size/">
+			<dmlExpression><![CDATA[
+				%local_variable1 :=0;
+if ((getStringLeft ( this\VRKME, 2 )) = "C0"  and  (this\MEINS) = "KGM") then
+{
+  %local_variable1 := convertToI(convertToR(this\NTGEW))
+}
+else
+{
+  %local_variable1 :=convertToI(convertToR(this\E2EDL26004\UMVKZ))
+};
+%local_variable1
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/reference_no/">
+			<dmlExpression><![CDATA[
+				%local_variable1 := convertToI(in:\E2EDL20004[1]\VBELN);
+%local_variable1
+
+
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/retailer_code/">
+			<dmlExpression><![CDATA[
+				"Company-DEPOT"
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/EDNdate/">
+			<dmlExpression><![CDATA[%counter:= 0;
+%Delivery_time :="";
+%Delivery_date :="";
+%target :="";
+while(%counter<count(in:\E2EDL20004\E2EDT13001))
+{
+   %counter:=%counter+1;
+   if( in:\E2EDL20004\E2EDT13001[%counter]\QUALF = "007") then
+   {
+   %Delivery_date :=formatString(convertToD(in:\E2EDL20004\E2EDT13001[%counter]\NTANF, "YYYYMMDD"), "YYYY-MM-DD");
+   %Delivery_time :=formatString(convertToD(in:\E2EDL20004\E2EDT13001[%counter]\NTANZ, "hhmmss" ), "hh:mm:ss");
+   %target := (%Delivery_date +"T" + %Delivery_time+".000Z" );
+   break
+   }
+};
+if (%target = "" or isNullOrAbsent( %target ) )
+then
+   %currentdate :=  formatString(getDateAndTime(),"YYYY-MM-DD") + "T" + getSubString(getDateAndTime(),9,2) +":"+ getSubString(getDateAndTime(),11,2) +":"+ getSubString(getDateAndTime(),13,2)+".000Z"
+else
+  %currentdate := %target;
+%currentdate
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/">
+			<dmlExpression><![CDATA[
+				1 times
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/retail_price/">
+			<dmlExpression><![CDATA[
+				0
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/delivery_lines/">
+			<dmlExpression><![CDATA[
+				count(in:\E2EDL20004\E2EDL24007 )
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/pack_cost/">
+			<dmlExpression><![CDATA[%FinalPackCost:= "0";
+%counter1:= 0;
+loop(count(this\E2EDL43000))
+{
+   %counter1:=%counter1+1;
+   if(this\E2EDL43000[%counter1]\QUALF = "x") then
+   {
+      %FinalPackCost:= (this\E2EDL43000[%counter1]\BELNR)
+   }
+   else if (this\E2EDL43000[%counter1]\QUALF <> "x" or isNullOrAbsent(this\E2EDL43000[%counter1]\QUALF )) then
+   {
+     %FinalPackCost := "0"
+   }
+};
+%FinalPackCost
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/depot_code/">
+			<dmlExpression><![CDATA[
+				""
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/delivery_value/">
+			<dmlExpression><![CDATA[setDocumentAttribute( "B2BXGISend_ProductionFilename", "EDN_Company_" + getSubString(%currentdate, 1,4)+getSubString(%currentdate, 6,2)+getSubString(%currentdate, 9,2)+"_"+ %local_variable +"_" + in:\ControlRecord\DOCNUM + ".xml");
+				"0"
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/product/">
+			<dmlExpression><![CDATA[
+				%local_variable1 :=0;
+%local_variable1 := convertToI(this\MATNR);
+%local_variable1
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/Prolog/XmlVersion/">
+			<dmlExpression><![CDATA[
+
+"1.0"			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/Prolog/XmlStandalone/">
+			<dmlExpression><![CDATA[ %counter := 0;
+%local_variable :=0;
+while(%counter<count(in:\E2EDL20004[ 1 ]\E2ADRM1001))
+{
+   %counter := %counter+1;
+   if(in:\E2EDL20004[ 1 ]\E2ADRM1001[ %counter ]\PARTNER_Q ="WE") then
+      %local_variable:= getStringRight(in:\E2EDL20004[ 1 ]\E2ADRM1001[ %counter ]\PARTNER_ID , 4);
+      break
+};
+""
+]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/delv_cost/">
+			<dmlExpression><![CDATA[
+				"0"
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/">
+			<dmlExpression><![CDATA[
+				for each (in:\E2EDL20004\E2EDL24007)
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/Prolog/XmlEncoding/">
+			<dmlExpression><![CDATA[
+				"UTF-8"
+			]]></dmlExpression>
+		</mapElement>
+		<mapElement elementPath="/EDNs/S#1/Header/S#1/EdnHeader/S#1/Detail/S#1/EdnDetail/S#1/TaxCode/">
+			<dmlExpression><![CDATA[
+				""
+			]]></dmlExpression>
+		</mapElement>
+	</mapElements>
+</map>
+

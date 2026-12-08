@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flow xmlns="http://www.axway.com/mappingServices/flow" id="9d892c7-6652-4a2c-9bbb-b01a506d602e">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <channelLinks>
+      <channelLink name="Link1" hash="67e28c49-08d1-47f0-9502-d36bb4436daa" virtual="true">
+         <source ref="95027f33-972d-4368-8aaa-538b3386282b"/>
+         <target ref="2d43da22-728d-4deb-a4ed-9010eeb3b26d"/>
+      </channelLink>
+      <channelLink name="Link1" hash="00c27106-523e-46d7-926c-2517e7b988ae" virtual="true">
+         <source ref="298b93fe-c394-438c-bed6-3ec744f778c2"/>
+         <target ref="2d43da22-728d-4deb-a4ed-9010eeb3b26d"/>
+      </channelLink>
+      <channelLink name="Link1" hash="fb942c00-035d-401a-be4e-2d27ae87e6a6" virtual="true">
+         <source ref="d9e08451-1176-4e4f-8fe0-e45d30d38c27"/>
+         <target ref="2d43da22-728d-4deb-a4ed-9010eeb3b26d"/>
+      </channelLink>
+      <channelLink name="Link1" hash="966726df-d1f4-4eec-922e-87a2c454617e" virtual="true">
+         <source ref="0b35ff18-9034-43a5-bbe6-7a106ca8dadf"/>
+         <target ref="2d43da22-728d-4deb-a4ed-9010eeb3b26d"/>
+      </channelLink>
+      <functions>
+         <function>/Extended Objects/GetDOCNumber_ZNSLDATA.fct</function>
+         <function>/Extended Objects/GetDOCNumber_MEANRT.fct</function>
+      </functions>
+      <channelLink name="Link1" hash="2c6da9de-97e7-4d5e-9a7b-f12ce5da1c66" virtual="true">
+         <source ref="e3d42aed-c0e8-4fef-bb5c-4b515219a0cd"/>
+         <target ref="2d43da22-728d-4deb-a4ed-9010eeb3b26d"/>
+      </channelLink>
+   </channelLinks>
+   <channels>
+      <channel name="SOMUSER" hash="2d43da22-728d-4deb-a4ed-9010eeb3b26d">
+         <label/>
+         <ChannelType>
+            <![CDATA[DATABASE]]>
+         </ChannelType>
+         <bounds x="480" height="50" width="50" y="100"/>
+      </channel>
+   </channels>
+   <configurationParameters>
+      <configurationParameter name="checkInputFacet" value="false"/>
+      <configurationParameter name="stopOnFirstInputFacetCheckError" value="false"/>
+      <configurationParameter name="checkInputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstInputCheckConstraintsError" value="false"/>
+      <configurationParameter name="checkOutputFacet" value="false"/>
+      <configurationParameter name="stopOnFirstOutputFacetCheckError" value="false"/>
+      <configurationParameter name="checkOutputCheckConstraints" value="false"/>
+      <configurationParameter name="stopOnFirstOutputCheckConstraintsError" value="false"/>
+      <configurationParameter name="enableMessageProcessingDetails" value="false"/>
+      <configurationParameter name="pleaseWaitMessageTimeout" value=""/>
+      <configurationParameter name="keepExactValue" value="false"/>
+      <configurationParameter name="copyMessageProperties" value="true"/>
+   </configurationParameters>
+   <graphLinks>
+      <graphLink name="Link1" hash="65c67880-f1e4-4560-83f6-2b55e6fbb4f5">
+         <source ref="cdb3c562-575d-41d4-bf72-835bd9eb863c"/>
+         <target ref="7f75d553-7fc3-4a4b-843b-14d498a6351b"/>
+      </graphLink>
+      <graphLink name="Link2" hash="7e0d2a07-6306-404c-8d6a-f4d8e6309f">
+         <source ref="7f75d553-7fc3-4a4b-843b-14d498a6351b"/>
+         <target ref="2b968105-8f91-4cc5-be90-8049e25013f1"/>
+      </graphLink>
+      <graphLink name="Link2" hash="b1832ed1-4a06-4f8f-a417-678f7d4cb4f2">
+         <source ref="5dbc4f04-6a20-4fe8-85ea-5968616ab091"/>
+         <target ref="335328c8-6012-4a03-a156-bad7a7e8e120"/>
+      </graphLink>
+      <graphLink name="Link3" hash="83c8d77a-5e7c-4b33-a12c-3d4e5f6a7b8c">
+         <source ref="93f6a916-8e14-48ee-8dac-fe46ec229c8b"/>
+         <target ref="0db77b24-752a-4194-bf76-f73bea15659e"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink1" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="1bdceecf-8a37-4989-a8e3-24213ed4475">
+         <source ref="2ede7a2a-b6f4-4d27-a7f4-fbc724418f01"/>
+         <target ref="0ca57f90-85c0-4810-aadb-efce7627a308"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink2" type="TYPE_INPUT" connectedObjectAlias="in" hash="ec09f1d6-3d3c-4dcb-941b-159f73f4d8c0">
+         <source ref="0ca57f90-85c0-4810-aadb-efce7627a308"/>
+         <target ref="0b20ff18-8034-43a5-b5ef-7a106ca8dadf"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink3" type="TYPE_INPUT" connectedObjectAlias="in" hash="fa192216-8a42-4961-90d2-d14d9c9303fc">
+         <source ref="26301e57-6bb3-4efd-a6ff-578b578ed97b"/>
+         <target ref="0b20ff18-8034-43a5-b5ef-7a106ca8dadf"/>
+      </graphLink>
+      <graphLink name="Link6" hash="fee0d636-c643-4042-8e86-ef323e12fc89">
+         <source ref="a663af7a-312f-47e2-929e-472546377992"/>
+         <target ref="26301e57-6bb3-4efd-a6ff-578b578ed97b"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink4" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="59735833-0d4f-46c2-890c-f1de25bc1222">
+         <source ref="7f75d553-7fc3-4a4b-843b-14d498a6351b"/>
+         <target ref="0bc68459-eb18-4735-bb82-29389d8249ab"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink5" type="TYPE_INPUT" connectedObjectAlias="in" hash="17b66e56-2568-47d6-b6c6-dcc6c75c4948">
+         <source ref="0bc68459-eb18-4735-bb82-29389d8249ab"/>
+         <target ref="95027f33-972d-4368-8aaa-538b3386282b"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink6" type="TYPE_INPUT" connectedObjectAlias="in" hash="a1e3e443-7b6b-49d8-b399-1cfdb1b3cdc2">
+         <source ref="86b8b862-206d-4304-af49-848148d77c77"/>
+         <target ref="298b93fe-c394-438c-bed6-3ec744f778c2"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink7" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="485e1aad-e2f5-41fb-8566-95b209833643">
+         <source ref="868d3a50-ffc3-4203-9170-cf209af29bcd"/>
+         <target ref="86b8b862-206d-4304-af49-848148d77c77"/>
+      </graphLink>
+      <graphLink name="Link5" hash="993bb6c2-ae73-4a86-b581-c2f99af90e60">
+         <source ref="12e9e2b1-9f7d-4f8e-a3b7-ca29c3f8d307"/>
+         <target ref="4efcb547-f8c3-4099-b004-4f781f9f9f9d"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink8" type="TYPE_OUTPUT" connectedObjectAlias="out" hash="1f88607f-9eb7-470c-8726-1432c67f4c61">
+         <source ref="fc87b3bd-2535-4546-8473-ce71fbf5cf01"/>
+         <target ref="5902ca29-6306-4027-a8bb-f9c5f12fd9f1"/>
+      </graphLink>
+      <graphLink xsi:type="FlowMainLink" name="FlowLink9" type="TYPE_INPUT" connectedObjectAlias="in" hash="48d22827-e7eb-41ea-90f8-66f04cf576ed">
+         <source ref="5902ca29-6306-4027-a8bb-f9c5f12fd9f1"/>
+         <target ref="e3d42aed-c0e8-4fef-bb5c-4b515219a0cd"/>
+      </graphLink>
+   </graphLinks>
+   <graphNodes>
+      <graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_ARTMAS09_to_DB_INSERT_Article_Copy2" nameDisplayed="true" hash="0db77b24-752a-4194-bf76-f73bea15659e">
+         <bounds x="154" height="50" width="50" y="85"/>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionMap" name="To_Error_Common" nameDisplayed="true" mapName="~/Maps/MapToErrorCommon.mdm" hash="2ede7a2a-b6f4-4d27-a7f4-fbc724418f01">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalEventBlock" name="Event2" hash="93f6a916-8e14-48ee-8dac-fe46ec229c8b" level="ERROR">
+         <bounds x="24" height="50" width="50" y="115"/>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ARTMAS09_to_Error_DBDelete_Common_DELETE" hash="0ca57f90-85c0-4810-aadb-efce7627a308">
+         <bounds x="385" height="50" width="50" y="107"/>
+         <documentName>~/Business Documents/ARTMAS09_to_Error_DBDelete_Common_DELETE.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlockDatabase" name="ARTMAS09_to_Error_DBDelete_Common" nameDisplayed="true" hash="d9e08451-1176-4e4f-8fe0-e45d30d38c27">
+         <bounds x="568" height="50" width="50" y="95"/>
+         <channelLinks>
+            <channelLink ref="fb942c00-035d-401a-be4e-2d27ae87e6a6"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionDatabaseMap" name="ARTMAS09_to_Error_DBDelete_Common" nameDisplayed="true" mapName="~/Maps/ARTMAS09_to_Error_DBDelete_Common.mdm" hash="0b20ff18-8034-43a5-b5ef-7a106ca8dadf">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_ARTMAS09_to_DB_INSERT_Article" nameDisplayed="true" hash="2b968105-8f91-4cc5-be90-8049e25013f1">
+         <bounds x="308" height="50" width="50" y="285"/>
+         <channelLinks>
+            <channelLink ref="966726df-d1f4-4eec-922e-87a2c454617e"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionSet" name="Set1" nameDisplayed="true" hash="cdb3c562-575d-41d4-bf72-835bd9eb863c">
+               <dmlExpression>
+                  <![CDATA[%CountNSLR := 0;
+%PreviousDOC_MEANRT:=GetDOCNumber_MEANRT(in:\E2BPE1MATHEAD003\MATERIAL);
+%PreviousDOC_ZNSLDATA:=GetDOCNumber_ZNSLDATA(in:\E2BPE1MATHEAD003\MATERIAL);
+if(addTrace("INFO", "Inside MF - " + %PreviousDOC_ZNSLDATA)) then
+%PrintDOC:=in:\ControlRecord\DOCNUM + "&" + getDateAndTime();
+%MARCTCount:=0;
+%DepotCount:=0;
+%Count:=1;
+loop ( count( in:\E2BPE1MARCRT003 ) )
+{
+   %MARCTCount:=%MARCTCount+1;
+   if ( isNullOrAbsent( in:\E2BPE1MARCRT003[ %MARCTCount ]\PLANT )!="0"
+   and ( in:\E2BPE1MARCRT003[ %MARCTCount ]\MRP_TYPE = "T1" ) or ( in:\E2BPE1MARCRT003[ %MARCTCount ]\MRP_TYPE = "T2" ) or ( in:\E2BPE1MARCRT003[ %MARCTCount ]\MRP_TYPE = "ND" ) )
+   then
+   {
+      %Depot:=in:\E2BPE1MARCRT003[ %MARCTCount ]\PLANT;
+      %DepotCount:=%DepotCount+1
+   }
+}]]>
+               </dmlExpression>
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+            <instruction factoryType="GraphicalInstructionMap" name="ZARTMAS09_to_MEANRT" nameDisplayed="true" mapName="~/Maps/ZARTMAS09_to_MEANRT.mdm" hash="7f75d553-7fc3-4a4b-843b-14d498a6351b">
+               <bounds x="50" height="30" width="50" y="200"/>
+            </instruction>
+            <instruction factoryType="GraphicalInstructionLoop" name="Loop1" nameDisplayed="true" hash="2b968105-8f91-4cc5-be90-8049e25013f1">
+               <dmlExpression>
+                  <![CDATA[count( in:\E2BPE1ZMOE_NSLRT000 )]]>
+               </dmlExpression>
+               <bounds x="50" height="30" width="50" y="300"/>
+               <instructions>
+                  <instruction factoryType="GraphicalInstructionSet" name="Set2" nameDisplayed="true" hash="5dbc4f04-6a20-4fe8-85ea-5968616ab091">
+                     <dmlExpression>
+                        <![CDATA[%CountNSLR := %CountNSLR + 1;
+if addTrace("INFO", "%CountNSLR: " + %CountNSLR ) then 1]]>
+                     </dmlExpression>
+                     <bounds x="50" height="30" width="50" y="200"/>
+                  </instruction>
+                  <instruction factoryType="GraphicalInstructionIf" name="If1" nameDisplayed="true" hash="335328c8-6012-4a03-a156-bad7a7e8e120">
+                     <dmlExpression>
+                        <![CDATA[in:\E2BPE1MARART004[1]\E2BPE1MARART005\CREATION_STATUS = "Z1"]]>
+                     </dmlExpression>
+                     <bounds x="50" height="30" width="50" y="300"/>
+                     <instructions>
+                        <instruction factoryType="GraphicalInstructionBlock" name="Then" hash="a3492ce6-141d-4e3e-9c83-e92fedb9fc54">
+                           <bounds x="50" height="30" width="50" y="100"/>
+                           <instructions>
+                              <instruction factoryType="GraphicalInstructionMap" name="ZARTMAS09_to_ZNSLDATA" nameDisplayed="true" mapName="~/Maps/ZARTMAS09_to_ZNSLDATA.mdm" hash="868d3a50-ffc3-4203-9170-cf209af29bcd">
+                                 <bounds x="50" height="30" width="50" y="200"/>
+                              </instruction>
+                           </instructions>
+                        </instruction>
+                     </instructions>
+                     <functionsWithChannels>
+                        <functionWithChannel>/Extended Objects/GetDOCNumber_ZNSLDATA.fct</functionWithChannel>
+                        <functionWithChannel>/Extended Objects/GetDOCNumber_MEANRT.fct</functionWithChannel>
+                     </functionsWithChannels>
+                  </instruction>
+               </instructions>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ZARTMAS09" hash="26301e57-6bb3-4efd-a6ff-578b578ed97b">
+         <bounds x="79" height="50" width="50" y="105"/>
+         <documentName>~/Business Documents/ZARTMAS09.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalInputEntity" name="Input1" hash="a663af7a-312f-47e2-929e-472546377992">
+         <bounds x="24" height="50" width="50" y="105"/>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ZARTMAS09_to_DBInsert_MEANRT_INSERT" hash="0bc68459-eb18-4735-bb82-29389d8249ab">
+         <bounds x="582" height="50" width="50" y="507"/>
+         <documentName>~/Business Documents/ZARTMAS09_to_DBInsert_MEANRT_INSERT.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlockDatabase" name="ZARTMAS09_to_DBInsert_MEANRT_Update" nameDisplayed="true" hash="95027f33-972d-4368-8aaa-538b3386282b">
+         <bounds x="722" height="50" width="50" y="458"/>
+         <channelLinks>
+            <channelLink ref="67e28c49-08d1-47f0-9502-d36bb4436daa"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionDatabaseMap" name="Main_Block_ARTMAS09_to_DBInsert_MEANRT" nameDisplayed="true" mapName="~/Maps/ZARTMAS09_to_DBInsert_MEANRT.mdm" hash="44fc434c-45ef-413b-a3e1-9c2d8f0a1b3c">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlockDatabase" name="ZARTMAS09_to_DBInsert_ZNSLDATAUpdated" nameDisplayed="true" hash="298b93fe-c394-438c-bed6-3ec744f778c2">
+         <bounds x="722" height="50" width="50" y="253"/>
+         <channelLinks>
+            <channelLink ref="00c27106-523e-46d7-926c-2517e7b988ae"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionDatabaseMap" name="ZARTMAS09_to_DBInsert_ZNSLDATAUpdated" nameDisplayed="true" mapName="~/Maps/ZARTMAS09_to_DBInsert_ZNSLDATAUpdated.mdm" hash="5e3a38c4-4200-460c-a5e0-5c4e154c9e49">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ZARTMAS09_to_DBInsert_ZNSLDATA_INSERT" hash="86b8b862-206d-4304-af49-848148d77c77">
+         <bounds x="582" height="50" width="50" y="373"/>
+         <documentName>~/Business Documents/ZARTMAS09_to_DBInsert_ZNSLDATA_INSERT.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlock" name="Main_Block_MF_SYNC_ART3" nameDisplayed="true" hash="12e9e2b1-9f7d-4f8e-a3b7-ca29c3f8d307">
+         <bounds x="154" height="50" width="50" y="700"/>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionMap" name="MapToDeleteCommon" nameDisplayed="true" mapName="~/Maps/MapToDeleteCommon.mdm" hash="fc87b3bd-2535-4546-8473-ce71fbf5cf01">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+      <graphNode factoryType="GraphicalEventBlock" name="Event1" hash="4efcb547-f8c3-4099-b004-4f781f9f9f9d" level="ERROR">
+         <bounds x="24" height="50" width="50" y="655"/>
+      </graphNode>
+      <graphNode factoryType="GraphicalBusinessDocumentEntity" name="ARTMAS09_to_End_DBDelete_Common_DELETE" hash="5902ca29-6306-4027-a8bb-f9c5f12fd9f1">
+         <bounds x="385" height="50" width="50" y="601"/>
+         <documentName>~/Business Documents/ARTMAS09_to_End_DBDelete_Common_DELETE.bdoc</documentName>
+      </graphNode>
+      <graphNode factoryType="GraphicalInstructionBlockDatabase" name="ARTMAS09_to_End_DBDelete_Common" nameDisplayed="true" hash="e3d42aed-c0e8-4fef-bb5c-4b515219a0cd">
+         <bounds x="568" height="50" width="50" y="655"/>
+         <channelLinks>
+            <channelLink ref="2c6da9de-97e7-4d5e-9a7b-f12ce5da1c66"/>
+         </channelLinks>
+         <instructions>
+            <instruction factoryType="GraphicalInstructionDatabaseMap" name="ARTMAS09_to_End_DBDelete_Common" nameDisplayed="true" mapName="~/Maps/ARTMAS09_to_End_DBDelete_Common.mdm" hash="0b20ff18-8034-43a5-b5ef-7a106ca8dadf">
+               <bounds x="50" height="30" width="50" y="100"/>
+            </instruction>
+         </instructions>
+      </graphNode>
+   </graphNodes>
+</flow>

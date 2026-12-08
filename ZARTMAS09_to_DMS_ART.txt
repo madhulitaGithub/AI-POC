@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<map xmlns="http://www.axway.com/mappingServices/map" id="176eb409-ed18-442d-83d1-30178987df17">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 12:59:37 +0100"/>
+   <outputBusinessDocument businessDocument="~/Business Documents/DMS_ART.bdoc" alias="out"/>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_New.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+   <mapElements>
+      <mapElement elementHash="-94397559" elementPath="/Root/1000Case/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-572368939" elementPath="/Root/ImportDateAndTime/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="973612866" elementPath="/Root/Type/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="934612883" elementPath="/Root/InvoicingUnit/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1491012090" elementPath="/Root/PricePerPack/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1310945864" elementPath="/Root/CasesPallet/">
+         <dmlExpression><![CDATA["1"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1485217513" elementPath="/Root/">
+         <dmlExpression><![CDATA[setDocumentAttribute("B2BXGISend_ProductionFilename", "/CESKU" & in:\ControlRecord\DOCNUM & ".TXT");
+%i := 0;
+%ItemCount := 0;
+%C0_pos := 1;
+%C0_count := 0;
+%C0_occur := "";
+%ItemNameString := "";
+%ItemCounter := 0;
+
+%ArticleNumber := getSubString(in:\E2BPE1MATHEAD003\MATERIAL, (length(in:\E2BPE1MATHEAD003\MATERIAL) - 7), 8);
+%last3Char := "";
+%lastPOIndex := 0;
+
+%lastPOIndex := count(in:\E2BPE1MARMRT005);
+loop(count(in:\E2BPE1MARMRT005))
+{
+   %lastPOIndex := %lastPOIndex - 1;
+   if countString(in:\E2BPE1MARMRT005[%lastPOIndex]\UNIT, "PO") > 0 then break
+};
+
+loop(count(in:\E2BPE1MARMRT005))
+{
+   %i := %i + 1;
+   if getSubString(in:\E2BPE1MARMRT005[%i]\UNIT, 1, 2) = "PO" then
+   {
+      %j := 0;
+      loop(count(in:\E2BPE1MARMRT005))
+      {
+         %j := %j + 1;
+         if countString(in:\E2BPE1MARMRT005[%j]\UNIT, "S0") > 0 and in:\E2BPE1MARMRT005[%j]\NUMERATOR = 1 and %j = %lastPOIndex
+         then {
+            %ItemCount := %ItemCount + 1;
+            if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%j]\UNIT
+            else %ItemNameString := %ItemNameString + "," + %ArticleNumber + in:\E2BPE1MARMRT005[%j]\UNIT
+         }
+         else if (in:\E2BPE1MARMRT005[%i]\SUB_UOM = in:\E2BPE1MARMRT005[%j]\UNIT and countString(in:\E2BPE1MARMRT005[%j]\UNIT, "L0") > 0)
+         then
+         {
+            if (isNullOrAbsent(in:\E2BPE1MARMRT005[%j]\SUB_UOM) or in:\E2BPE1MARMRT005[%j]\SUB_UOM = "") then
+            {
+               {# no L0 sub uom is present hence item is each #}
+               if (%ItemNameString = "") then
+               {
+                  %ItemCount := %ItemCount + 1;
+                  %ItemNameString := %ItemNameString + %ArticleNumber + "EAC"
+               }
+               else if (countString(%ItemNameString, "EAC") = 0) then
+               {
+                  %ItemCount := %ItemCount + 1;
+                  %ItemNameString := %ItemNameString + "," + %ArticleNumber + "EAC"
+               }
+            }
+            else
+            {
+               %y := 0;
+               loop(count(in:\E2BPE1MARMRT005))
+               {
+                  %y := %y + 1;
+                  {# check if there is any C0 present or not #}
+                  if (in:\E2BPE1MARMRT005[%j]\SUB_UOM = in:\E2BPE1MARMRT005[%y]\UNIT and countString(in:\E2BPE1MARMRT005[%y]\UNIT, "C0") > 0) then
+                  {
+                     %C0_occur := %C0_occur + in:\E2BPE1MARMRT005[%y]\UNIT;
+                     %C0_count := %C0_count + 1;
+                     if getSubString(in:\E2BPE1MARMRT005[%y]\SUB_UOM, 1, 2) = "S0" then
+                     {
+                        %z := 0;
+                        loop(count(in:\E2BPE1MARMRT005))
+                        {
+                           %z := %z + 1;
+                           if (in:\E2BPE1MARMRT005[%z]\UNIT = in:\E2BPE1MARMRT005[%y]\SUB_UOM)
+                           then {
+                              if (in:\E2BPE1MARMRT005[%z]\NUMERATOR > 1) then
+                              {
+                                 %ItemCount := %ItemCount + 1;
+                                 if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%z]\UNIT
+                                 else %ItemNameString := %ItemNameString + "," + %ArticleNumber + in:\E2BPE1MARMRT005[%z]\UNIT
+                              }
+                              else
+                              {
+                                 %ItemCount := %ItemCount + 1;
+                                 if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+                                 else %ItemNameString := %ItemNameString + "," + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+                              }
+                           }
+                        }
+                     }
+                     else if (isNullOrAbsent(in:\E2BPE1MARMRT005[%y]\SUB_UOM) or in:\E2BPE1MARMRT005[%y]\SUB_UOM = "") then
+                     {
+                        %ItemCount := %ItemCount + 1;
+                        if %ItemNameString = "" then %ItemNameString := %ItemNameString + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+                        else %ItemNameString := %ItemNameString + "," + %ArticleNumber + in:\E2BPE1MARMRT005[%y]\UNIT
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+};
+addTrace("INFO", "ItemNameString :" & %ItemNameString);
+addTrace("INFO", "C0 Occurrence:" & %C0_occur);
+addTrace("INFO", "C0 Count:" & %C0_count);
+%ItemCount times]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-818024922" elementPath="/Root/LitresOfLiquid/">
+         <dmlExpression><![CDATA[%value := 0.0;
+
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "L") then
+{
+   %value := convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR))
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "ML") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)))/1000
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "CTL") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)))/100
+}
+else
+%value := 0.0;
+formatString(%value, "##########0D000")]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-565106509" elementPath="/Root/CostCurrency/">
+         <dmlExpression><![CDATA["GBP"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1772311938" elementPath="/Root/StandardCost/">
+         <dmlExpression><![CDATA["0"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="931918173" elementPath="/Root/HalfUnitLitrage/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-22657103" elementPath="/Root/CountryOfOrigin/">
+         <dmlExpression><![CDATA[trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD1, 107, 3))]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1764036510" elementPath="/Root/DPCostCurrency/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-284661848" elementPath="/Root/Customer/">
+         <dmlExpression><![CDATA["TCG"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1147099173" elementPath="/Root/ProductCode/">
+         <dmlExpression><![CDATA[%ItemName := PopulateBarcode(%ItemNameString, %ItemCounter);
+%ItemCounter := %ItemCounter + 1;
+%last3Char := getSubString(%ItemName, length(%ItemName) - 2, length(%ItemName));
+%ItemName]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1838724133" elementPath="/Root/KGCase/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-359550280" elementPath="/Root/OPR/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1938994218" elementPath="/Root/ReservedField6/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1884122004" elementPath="/Root/CigsPerPack/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="112264191" elementPath="/Root/GrossWeight/">
+         <dmlExpression><![CDATA[%weight := "";
+%t := 0;
+%m := 0;
+
+loop(count(in:\E2BPE1MARMRT005))
+{
+   %t := %t + 1;
+   if (countString(%last3Char, "C0") > 0) then
+   {
+      if (in:\E2BPE1MARMRT005[%t]\UNIT = %last3Char) then
+      {
+         %weight := in:\E2BPE1MARMRT005[%t]\GROSS_WT;
+         break
+      }
+   }
+   else if (countString(%last3Char, "S0") > 0) then
+   {
+      if (in:\E2BPE1MARMRT005[%t]\UNIT = %last3Char) then
+      {
+         if in:\E2BPE1MARMRT005[%t]\NUMERATOR > 1 then
+         {
+            %weight := in:\E2BPE1MARMRT005[%t]\GROSS_WT;
+            break
+         }
+      }
+   }
+   else if (countString(%last3Char, "EAC") > 0) then
+   {
+      if (in:\E2BPE1MARMRT005[%t]\UNIT = "EA") then
+      {
+         %weight := in:\E2BPE1MARMRT005[%t]\GROSS_WT;
+         break
+      }
+   }
+};
+
+if isNullOrAbsent(%weight) or convertToR(%weight) < 0.0001 then "0.0001" else %weight]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="712717185" elementPath="/Root/ReservedField1/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1162586677" elementPath="/Root/TaxCode/">
+         <dmlExpression><![CDATA[trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD4, 8, 3))]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1235094268" elementPath="/Root/ReservedField4/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="733599147" elementPath="/Root/ReservedField7/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1555619010" elementPath="/Root/DefaultTransferRate/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1991743564" elementPath="/Root/CasesUnit/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-925514317" elementPath="/Root/BulkUOM/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-511250887" elementPath="/Root/ExciseProductCode/">
+         <dmlExpression><![CDATA[returnColumn(\DUTY_RATE, trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 146, 10)), Value)]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="524185675" elementPath="/Root/Strength/">
+         <dmlExpression><![CDATA[trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 140, 6))]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1506745284" elementPath="/Root/BulkProduct/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-925946953" elementPath="/Root/ReservedField2/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="379140530" elementPath="/Root/PackageDescription/">
+         <dmlExpression><![CDATA[%quantity := "";
+%CubeQu := "";
+%t := 0;
+%m := 0;
+
+loop(count(in:\E2BPE1MARMRT005))
+{
+   %t := %t + 1;
+   if (countString(%last3Char, "C0") > 0) then
+   {
+      if in:\E2BPE1MARART004[1]\BASE_UOM = "EA" then
+      {
+         if (in:\E2BPE1MARMRT005[%t]\UNIT = %last3Char) then
+         {
+            %quantity := in:\E2BPE1MARMRT005[%t]\NUMERATOR;
+            %CubeQu := in:\E2BPE1MARMRT005[%t]\NUMERATOR;
+            break
+         }
+      }
+      else
+      {
+         %quantity := "1";
+         %CubeQu := "1"
+      }
+   }
+   else if (countString(%last3Char, "S0") > 0) then
+   {
+      if (in:\E2BPE1MARMRT005[%t]\UNIT = %last3Char) then
+      {
+         if in:\E2BPE1MARMRT005[%t]\NUMERATOR > 1 then
+         {
+            %quantity := in:\E2BPE1MARMRT005[%t]\NUMERATOR;
+            %CubeQu := in:\E2BPE1MARMRT005[%t]\NUMERATOR;
+            break
+         }
+         else
+         {
+            %quantity := "1";
+            %CubeQu := "1";
+            break
+         }
+      }
+   }
+   else if (countString(%last3Char, "EAC") > 0) then
+   {
+      %quantity := "1";
+      %CubeQu := "1";
+      break
+   }
+};
+
+%quantity & " x " & trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 217, 8), " ")]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1635839782" elementPath="/Root/LitresOfAlcohol/">
+         <dmlExpression><![CDATA[%j := 0;
+%value := 0.0;
+%pos := 0;
+
+loop(count(in:\E2BPE1MARMRT005))
+{
+   %j := %j + 1;
+   if (in:\E2BPE1MARMRT005[%j]\UNIT = getSubString(%C0_occur, %C0_pos, 3)) then
+   {
+      %C0_pos := %C0_pos + 3;
+      %pos := %j;
+      break
+   }
+};
+
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "L") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)) * convertToR(trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 140, 6))))
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "ML") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)) * convertToR(trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 140, 6))))/1000
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "CTL") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)) * convertToR(trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD2, 140, 6))))/100
+}
+else
+%value := 0.0;
+addMessageLoggerEvent("Final Value: " & %value);
+formatString(%value, "##########0D000")]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1835124335" elementPath="/Root/ShelfLife/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1655620258" elementPath="/Root/ProductDescription/">
+         <dmlExpression><![CDATA[in:\E2BPE1MAKTRT002[1]\MATL_DESC]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-284084274" elementPath="/Root/DutyPaidCost/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1192615389" elementPath="/Root/WineOPCodes/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="351293630" elementPath="/Root/WineCategory/">
+         <dmlExpression><![CDATA["0"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1114341059" elementPath="/Root/NetWeight/">
+         <dmlExpression><![CDATA[%value := 0.0;
+
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "L") then
+{
+   %value := convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR))
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "ML") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)))/1000
+}
+else
+if (in:\E2BPE1MARART004[1]\CONT_UNIT = "CTL") then
+{
+   %value := (convertToR(trimString(in:\E2BPE1MARART004[1]\NET_CONT)) * convertToR(trimString(in:\E2BPE1MARMRT005[%pos]\NUMERATOR)))/100
+}
+else
+%value := 0.0;
+formatString(%value, "##########0D000")]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1940392067" elementPath="/Root/ProductGroup/">
+         <dmlExpression><![CDATA["Excise"]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-44944655" elementPath="/Root/DefaultDutyPaidRate/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="100283371" elementPath="/Root/VATCode/">
+         <dmlExpression><![CDATA[returnColumn(\TAXCLASS, trimString(in:\E2BPE1MLANRT002[1]\TAXCLASS_1), Value)]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1250050456" elementPath="/Root/BottlesPerCase/">
+         <dmlExpression><![CDATA[if isNullOrAbsent(%quantity) or convertToR(%quantity) < 0.0001 then "0.0001" else %quantity]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1812808797" elementPath="/Root/ReservedField5/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-238738215" elementPath="/Root/CommodityCode/">
+         <dmlExpression><![CDATA[trimString(in:\E2BPE1MAW1RT003[1]\COMM_CODE)]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-1028904816" elementPath="/Root/CountryConsigned/">
+         <dmlExpression><![CDATA[trimString(getSubString(in:\E2BPE1MARAEXTRT000[1]\FIELD4, 6, 2))]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-372379435" elementPath="/Root/ReservedField3/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-184481509" elementPath="/Root/ThirdCountryOrigin/">
+         <dmlExpression><![CDATA[replaceIfNullOrAbsent(in:\E2BPE1MARART004[1]\E2BPE1MARART005\COUNTRYORI, "")]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="-2016555013" elementPath="/Root/WineGrowingZoneCode/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+      <mapElement elementHash="1265334124" elementPath="/Root/DegreePlato/">
+         <dmlExpression><![CDATA[""]]></dmlExpression>
+      </mapElement>
+   </mapElements>
+</map>

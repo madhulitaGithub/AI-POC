@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseMap xmlns="http://www.axway.com/mappingServices/databaseMap" type="INSERT" id="df470c8f-0dfb-48ab-a665-2c74db35cf5d">
+   <signature appVersion="3.1.2" lastUpdatedOn="21/09/2023 13:01:41 +0100"/>
+   <expression><![CDATA[insert into "ARTICLE_MASTER_MEANRT" values (
+#IDENTIFIER#,
+#ARTICLE_NUMBER#,
+#IDOC#,
+#ARTICLE_UNIT#,
+#EAN#,
+#ARTICLE_QUANTITY#,
+#ARTICLE_TYPE#,
+#ARTICLE_CATEGORY#) ]]></expression>
+   <inputBusinessDocuments>
+      <inputBusinessDocument businessDocument="~/Business Documents/ZARTMAS09_to_DBInsert_MEANRT_INSERT.bdoc" alias="in"/>
+   </inputBusinessDocuments>
+</databaseMap>
